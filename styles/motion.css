@@ -1,0 +1,15 @@
+/* Scroll reveals. Hidden only when JS is on and motion is allowed (class set in layout). Keep in sync with REVEAL in components/Motion.tsx. */
+.motion :is(.section__head, .goal, .bento__cell, .pcard, .row__copy, .row__media, .platform, .stats li, .proc__step, .faq details, .cta-band, .custom, .pd__top > *, .pd__features li, .pd__steps, .bestfor, .compare, .list-group .grid > *, .phero .wrap > *):not(.is-revealed) {
+  opacity: 0; transform: translateY(36px);
+}
+
+/* Living gradients */
+.hero__glow { animation: glowDrift 16s ease-in-out infinite alternate; }
+@keyframes glowDrift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.06); } }
+.cta-band { background-size: 160% 160%; animation: bandShift 12s ease-in-out infinite alternate; }
+@keyframes bandShift { to { background-position: 100% 60%; } }
+.bento__install, .custom { background-size: 140% 140%; animation: bandShift 18s ease-in-out infinite alternate; }
+
+/* Hover polish */
+.pcard { transform-style: preserve-3d; }
+@media (prefers-reduced-motion: reduce) { .hero__glow, .cta-band, .bento__install, .custom { animation: none; } }

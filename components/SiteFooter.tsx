@@ -1,0 +1,44 @@
+import Link from 'next/link';
+import { Logo } from './Logo';
+import { products } from '@/data/products';
+import { productPath } from '@/data/catalog';
+import { CONTACT_URL, MAIN_SITE } from '@/lib/site';
+
+export function SiteFooter() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer__grid">
+        <div className="footer__brand">
+          <Logo light />
+          <p>Apps, plugins and templates for Framer and Wix, with Shopify planned. Custom builds on request.</p>
+        </div>
+        <nav aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            {products.map((p) => (
+              <li key={p.id}><Link href={productPath(p)}>{p.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Platforms">
+          <h2>Platforms</h2>
+          <ul>
+            <li><Link href="/products/framer">Framer plugins and templates</Link></li>
+            <li><Link href="/products/wix">Wix apps</Link></li>
+            <li><Link href="/#platforms">Shopify roadmap</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href={MAIN_SITE}>Qubtic studio</a></li>
+            <li><a href={CONTACT_URL}>Contact</a></li>
+            <li><a href={`${MAIN_SITE}/privacy`}>Privacy</a></li>
+            <li><a href={`${MAIN_SITE}/terms`}>Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="wrap footer__legal">© {new Date().getFullYear()} Qubtic. All rights reserved.</div>
+    </footer>
+  );
+}
