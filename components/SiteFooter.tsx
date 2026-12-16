@@ -7,8 +7,8 @@ import { CONTACT_URL, MAIN_SITE } from '@/lib/site';
 export function SiteFooter() {
   return (
     <footer className="footer">
-      <div className="wrap footer__grid">
-        <div className="footer__brand">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
           <Logo light />
           <p>Apps, plugins and templates for Framer and Wix, with Shopify planned. Custom builds on request.</p>
         </div>
@@ -31,6 +31,8 @@ export function SiteFooter() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <ul>
+            <li><Link href="/blog">Blog</Link></li>
+            <li><Link href="/roadmap">Roadmap</Link></li>
             <li><a href={MAIN_SITE}>Qubtic studio</a></li>
             <li><a href={CONTACT_URL}>Contact</a></li>
             <li><a href={`${MAIN_SITE}/privacy`}>Privacy</a></li>
@@ -38,7 +40,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <div className="wrap footer__legal">© {new Date().getFullYear()} Qubtic. All rights reserved.</div>
+      <div className="wrap footer-legal">© {new Date().getFullYear()} Qubtic. All rights reserved.</div>
     </footer>
   );
 }

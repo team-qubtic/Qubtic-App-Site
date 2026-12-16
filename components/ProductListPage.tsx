@@ -11,7 +11,7 @@ export function ProductListPage({ title, intro, trail, groups }: {
   return (
     <>
       <section className="phero">
-        <div className="hero__glow" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
         <div className="wrap">
           <Breadcrumbs trail={trail} />
           <h1>{title}</h1>

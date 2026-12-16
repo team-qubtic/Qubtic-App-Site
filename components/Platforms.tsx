@@ -10,7 +10,7 @@ export function Platforms() {
   return (
     <section className="section" id="platforms" aria-labelledby="platforms-title">
       <div className="wrap">
-        <div className="section__head">
+        <div className="section-head">
           <span className="pill">Platforms</span>
           <h2 id="platforms-title">Built for Framer and Wix, with Shopify next</h2>
           <p>One studio, one standard of quality, across every marketplace we ship to.</p>
@@ -18,7 +18,7 @@ export function Platforms() {
         <div className="grid grid--3">
           {cols.map((c) => (
             <div key={c.name} className={`card platform ${c.state === 'Planned' ? 'platform--planned' : ''}`}>
-              <div className="platform__head"><h3>{c.name}</h3><span className={`badge ${c.state === 'Live' ? 'badge--live' : 'badge--soon'}`}>{c.state}</span></div>
+              <div className="platform-head"><h3>{c.name}</h3><span className={`badge ${c.state === 'Live' ? 'badge--live' : 'badge--soon'}`}>{c.state}</span></div>
               <p>{c.text}</p>
               <ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>

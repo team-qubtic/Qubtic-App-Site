@@ -15,7 +15,7 @@ export function FeatureRows() {
   return (
     <section className="section section--rows" aria-labelledby="rows-title">
       <div className="wrap">
-        <div className="section__head">
+        <div className="section-head">
           <span className="pill">Product highlights</span>
           <h2 id="rows-title">What you can do with each Qubtic product</h2>
         </div>
@@ -23,8 +23,8 @@ export function FeatureRows() {
           const p = products.find((x) => x.id === r.id)!;
           return (
             <article key={r.id} className={`row ${i % 2 ? 'row--flip' : ''}`}>
-              <div className="row__copy">
-                <p className="pcard__tags"><span className="tag">{p.platform}</span><span className="tag">{p.kind}</span></p>
+              <div className="row-copy">
+                <p className="pcard-tags"><span className="tag">{p.platform}</span><span className="tag">{p.kind}</span></p>
                 <h3>{r.title}</h3>
                 <p>{p.summary}</p>
                 <ul className="checks">{r.points.map((t) => <li key={t}><Check size={16} aria-hidden="true" />{t}</li>)}</ul>
@@ -33,7 +33,7 @@ export function FeatureRows() {
                   <Link className="btn btn--ghost" href={productPath(p)}>Read details</Link>
                 </div>
               </div>
-              <div className="row__media"><ProductVisual p={p} tone={i % 2 ? 'dark' : 'light'} /></div>
+              <div className="row-media"><ProductVisual p={p} tone={i % 2 ? 'dark' : 'light'} /></div>
             </article>
           );
         })}

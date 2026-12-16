@@ -6,8 +6,7 @@ export function ProductGrid() {
   return (
     <section className="section" id="products" aria-labelledby="grid-title">
       <div className="wrap">
-        <div className="section__head">
-          <span className="pill">The catalog</span>
+        <div className="section-head">
           <h2 id="grid-title">Qubtic plugins, apps and templates</h2>
           <p>Two Framer plugins, a Framer template and two Wix apps are live. Ecom Link for Framer is next.</p>
         </div>

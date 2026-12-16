@@ -17,7 +17,7 @@ export function Goals() {
   return (
     <section className="section" id="goals" aria-labelledby="goals-title">
       <div className="wrap">
-        <div className="section__head">
+        <div className="section-head">
           <span className="pill">Start with your goal</span>
           <h2 id="goals-title">What do you want your website to do?</h2>
           <p>Pick the outcome. Each goal points to the Qubtic product built for it.</p>
@@ -27,14 +27,14 @@ export function Goals() {
             const p = products.find((x) => x.id === g.id)!;
             return (
               <li key={g.id} className="goal">
-                <Link href={productPath(p)} className="goal__link">
-                  <span className="goal__top">
+                <Link href={productPath(p)} className="goal-link">
+                  <span className="goal-top">
                     <ProductLogo name={p.name} logo={p.logo} size={52} />
-                    <ArrowUpRight className="goal__arrow" size={22} aria-hidden="true" />
+                    <ArrowUpRight className="goal-arrow" size={22} aria-hidden="true" />
                   </span>
                   <h3>{g.goal}</h3>
                   <p>{g.text}</p>
-                  <span className="goal__meta"><b>{p.name}</b><em>{p.platform} {p.kind.toLowerCase()}</em></span>
+                  <span className="goal-meta"><b>{p.name}</b><em>{p.platform} {p.kind.toLowerCase()}</em></span>
                 </Link>
               </li>
             );

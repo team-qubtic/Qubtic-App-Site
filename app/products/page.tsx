@@ -53,7 +53,7 @@ export default function ProductsPage() {
         }}
       />
       <section className="phero" aria-labelledby="products-title">
-        <div className="hero__glow" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
           <h1 id="products-title">Framer plugins, Wix apps and templates by Qubtic</h1>
@@ -87,7 +87,7 @@ export default function ProductsPage() {
       <section className="section section--tight" aria-label="Product details">
         <div className="wrap">
           <ProductFilter counts={counts}>
-            <div className="pd__list">
+            <div className="pd-list">
               {products.map((p, i) => <ProductDetail key={p.id} p={p} flip={i % 2 === 1} />)}
             </div>
           </ProductFilter>

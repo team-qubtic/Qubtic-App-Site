@@ -3,7 +3,7 @@ const topics = ['Lead capture', 'Sale banners', 'Telegram orders', 'Page recipes
 function Row({ items, reverse = false, label }: { items: { key: string; node: React.ReactNode }[]; reverse?: boolean; label: string }) {
   return (
     <div className="mq" aria-label={label}>
-      <div className={`mq__track ${reverse ? 'mq__track--rev' : ''}`} aria-hidden="true">
+      <div className={`mq-track ${reverse ? 'mq-track--rev' : ''}`} aria-hidden="true">
         {[0, 1].map((k) => (
           <ul key={k}>{items.map((i) => <li key={`${k}-${i.key}`}>{i.node}</li>)}</ul>
         ))}
@@ -14,10 +14,10 @@ function Row({ items, reverse = false, label }: { items: { key: string; node: Re
 }
 
 export function Marquee() {
-  const row = topics.map((t) => ({ key: t, node: <span className="mq__word">{t}</span> }));
+  const row = topics.map((t) => ({ key: t, node: <span className="mq-word">{t}</span> }));
   return (
     <section className="marquee" aria-label="What Qubtic builds">
-      <p className="marquee__label">Built by Qubtic for the platforms you already use</p>
+      <p className="marquee-label">Built by Qubtic for the platforms you already use</p>
       <Row items={row} reverse label="What you can do" />
     </section>
   );

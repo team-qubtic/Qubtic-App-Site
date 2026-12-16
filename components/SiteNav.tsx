@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { Logo } from './Logo';
 import { ProductLogo } from './ProductLogo';
 import { CONTACT_URL } from '@/lib/site';
@@ -29,25 +29,25 @@ export function SiteNav({ tree }: { tree: NavPlatform[] }) {
 
   return (
     <header className={`nav ${stuck ? 'nav--stuck' : ''}`}>
-      <div className="nav__bar">
+      <div className="nav-bar">
         <Logo />
-        <nav className="nav__links" aria-label="Primary" data-open={open}>
+        <nav className="nav-links" aria-label="Primary" data-open={open}>
           <Link href="/" aria-current={cur('/')}>Home</Link>
           <div className="dd pm-root" data-active={inSection('/products')}>
-            <Link href="/products" className="dd__trigger" aria-haspopup="true" aria-current={cur('/products')}>
+            <Link href="/products" className="dd-trigger" aria-haspopup="true" aria-current={cur('/products')}>
               Products <ChevronDown size={14} aria-hidden="true" />
             </Link>
             <div className="pm">
               {tree.map((plat) => (
-                <div key={plat.href} className="pm__row">
-                  <Link href={plat.href} className="pm__plat">
+                <div key={plat.href} className="pm-row">
+                  <Link href={plat.href} className="pm-plat">
                     <ProductLogo name={plat.label} logo={plat.logo} size={36} />
                     <span>{plat.label}</span>
                   </Link>
-                  <div className="pm__groups">
+                  <div className="pm-groups">
                     {plat.groups.map((g) => (
-                      <div key={g.href} className="pm__group">
-                        <Link href={g.href} className="pm__title">{g.label}</Link>
+                      <div key={g.href} className="pm-group">
+                        <Link href={g.href} className="pm-title">{g.label}</Link>
                         <ul>
                           {g.items.slice(0, MAX_PER_GROUP).map((i) => (
                             <li key={i.href}>
@@ -58,7 +58,7 @@ export function SiteNav({ tree }: { tree: NavPlatform[] }) {
                           ))}
                         </ul>
                         {g.items.length > MAX_PER_GROUP && (
-                          <Link href={g.href} className="pm__all">View all {g.items.length}</Link>
+                          <Link href={g.href} className="pm-all">View all {g.items.length}</Link>
                         )}
                       </div>
                     ))}
@@ -67,11 +67,13 @@ export function SiteNav({ tree }: { tree: NavPlatform[] }) {
               ))}
             </div>
           </div>
+          <Link href="/roadmap" aria-current={inSection('/roadmap') ? 'page' : undefined}>Roadmap</Link>
+          <Link href="/blog" aria-current={inSection('/blog') ? 'page' : undefined}>Blog</Link>
           <Link href="/#faq">FAQ</Link>
-          <a className="btn btn--dark nav__cta-mobile" href={CONTACT_URL}>Request a custom build</a>
+          <a className="btn btn--dark nav-cta-mobile" href={CONTACT_URL}>Request a custom build <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
-        <a className="btn btn--dark btn--sm nav__cta" href={CONTACT_URL}>Request a custom build</a>
-        <button className="nav__toggle" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+        <a className="btn btn--dark btn--sm nav-cta" href={CONTACT_URL}>Request a custom build <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <button className="nav-toggle" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>
           <span /><span />
         </button>
       </div>

@@ -26,22 +26,23 @@ export function Hero() {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('.hero__in', { y: 28, opacity: 0, duration: 0.8, stagger: 0.1 })
-          .from('.hero__frame', { y: 70, opacity: 0, scale: 0.96, duration: 1 }, '-=0.5')
+        // When the intro ends, remove the inline styles GSAP added so CSS edits apply to these elements.
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => gsap.set('.hero-in', { clearProps: 'all' }) });
+        tl.from('.hero-in', { y: 28, opacity: 0, duration: 0.8, stagger: 0.1 })
+          .from('.hero-frame', { y: 70, opacity: 0, scale: 0.96, duration: 1 }, '-=0.5')
           .from('.fcard', { scale: 0.85, opacity: 0, y: 20, duration: 0.7, stagger: 0.12, ease: 'back.out(1.6)' }, '-=0.5');
 
         gsap.utils.toArray<HTMLElement>('.fcard').forEach((el, i) => {
           gsap.to(el, {
             y: (i % 2 ? -1 : 1) * (50 + i * 14),
             ease: 'none',
-            scrollTrigger: { trigger: '.hero__stage', start: 'top 70%', end: 'bottom top', scrub: 0.6 },
+            scrollTrigger: { trigger: '.hero-stage', start: 'top 70%', end: 'bottom top', scrub: 0.6 },
           });
         });
-        gsap.to('.hero__frame', {
+        gsap.to('.hero-frame', {
           scale: 1.04,
           ease: 'none',
-          scrollTrigger: { trigger: '.hero__stage', start: 'top 60%', end: 'bottom top', scrub: 0.6 },
+          scrollTrigger: { trigger: '.hero-stage', start: 'top 60%', end: 'bottom top', scrub: 0.6 },
         });
       }, root);
       return () => ctx.revert();
@@ -51,20 +52,20 @@ export function Hero() {
 
   return (
     <section className="hero" ref={root} aria-labelledby="hero-title">
-      <div className="hero__glow" aria-hidden="true" />
-      <div className="wrap hero__inner">
-        <p className="pill hero__in"><span className="pill__tag">New</span> Wix apps and Framer plugins, live now</p>
-        <h1 id="hero-title" className="hero__in">Apps, plugins and templates that help your site sell</h1>
-        <p className="hero__lead hero__in">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="wrap hero-inner">
+        <p className="pill hero-in"><span className="pill-tag">New</span> Wix apps and Framer plugins, live now</p>
+        <h1 id="hero-title" className="hero-in">Apps, plugins and templates that help your site sell</h1>
+        <p className="hero-lead hero-in">
           Qubtic builds ready-made tools for Framer and Wix, with Shopify next. Capture leads, announce sales, take orders on Telegram and launch pages faster.
         </p>
-        <div className="btn-row hero__in">
+        <div className="btn-row hero-in">
           <Link className="btn btn--dark" href="/products">Browse products <ArrowRight size={16} aria-hidden="true" /></Link>
           <a className="btn btn--ghost" href={CONTACT_URL}>Request a custom build</a>
         </div>
 
-        <div className="hero__stage">
-          <div className="hero__frame">
+        <div className="hero-stage">
+          <div className="hero-frame">
             {/* Swap for a real hero video later: <MediaSlot video="/videos/hero.mp4" alt="..." ratio="16/10" /> */}
             <StoreVisual ratio="16 / 10" />
           </div>

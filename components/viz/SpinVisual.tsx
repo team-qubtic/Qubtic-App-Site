@@ -9,7 +9,7 @@ export function SpinVisual({ tone = 'dark', ratio }: { tone?: 'light' | 'dark'; 
   return (
     <Viz ratio={ratio} label="Animated spin-to-win wheel capturing an email address" tone={tone}>
       <div className="spin">
-        <div className="spin__wheel">
+        <div className="spin-wheel">
           <svg viewBox="-100 -100 200 200">
             {seg.map(([c, t], i) => {
               const a0 = (i * 45 - 22.5) * Math.PI / 180, a1 = ((i + 1) * 45 - 22.5) * Math.PI / 180;
@@ -26,13 +26,13 @@ export function SpinVisual({ tone = 'dark', ratio }: { tone?: 'light' | 'dark'; 
             <text textAnchor="middle" y="4" fontSize="11" fontWeight="800" fill="#0C3823">SPIN</text>
           </svg>
         </div>
-        <div className="spin__pin" />
-        <div className="spin__card">
+        <div className="spin-pin" />
+        <div className="spin-card">
           <b>You won 15% off</b>
           <span>Enter your email to claim</span>
           <i><em>you@email.com</em></i>
         </div>
-        {[...Array(10)].map((_, i) => <u key={i} className="spin__dot" style={{ ['--i' as string]: i }} />)}
+        {[...Array(10)].map((_, i) => <u key={i} className="spin-dot" style={{ ['--i' as string]: i }} />)}
       </div>
     </Viz>
   );

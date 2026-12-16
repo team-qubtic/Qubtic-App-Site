@@ -4,7 +4,7 @@ export function Faq() {
   return (
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="wrap wrap--narrow">
-        <div className="section__head">
+        <div className="section-head">
           <span className="pill">FAQ</span>
           <h2 id="faq-title">Questions about Qubtic apps, plugins and templates</h2>
           <p>Short answers about marketplaces, pricing, setup and custom work.</p>

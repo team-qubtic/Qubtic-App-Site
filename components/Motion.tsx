@@ -5,9 +5,10 @@ import { setupGsap } from '@/lib/gsap';
 
 /** Keep in sync with styles/motion.css. These elements fade and rise into view once. */
 export const REVEAL = [
-  '.section__head', '.goal', '.bento__cell', '.pcard', '.row__copy', '.row__media', '.platform',
-  '.stats li', '.proc__step', '.faq details', '.cta-band', '.custom', '.pd__top > *', '.pd__features li',
-  '.pd__steps', '.bestfor', '.compare', '.list-group .grid > *', '.phero .wrap > *',
+  '.section-head', '.goal', '.bento-cell', '.pcard', '.row-copy', '.row-media', '.platform',
+  '.stats li', '.proc-step', '.faq details', '.cta-band', '.custom', '.pd-top > *', '.pd-features li',
+  '.pd-steps', '.bestfor', '.compare', '.list-group .grid > *', '.phero .wrap > *',
+  '.pdp-kcard', '.pdp-lib-card', '.pdp-integrations', '.pdp-fcard', '.pdp-flow', '.pdp-audience', '.pdp-price', '.pdp-vision',
 ].join(',');
 
 export function Motion() {
@@ -27,7 +28,7 @@ export function Motion() {
               onComplete: () => els.forEach((el) => { el.classList.add('is-revealed'); gsap.set(el, { clearProps: 'opacity,transform' }); }),
             }),
         });
-        gsap.utils.toArray<HTMLElement>('.row__media .viz, .pd__media .viz').forEach((el) => {
+        gsap.utils.toArray<HTMLElement>('.row-media .viz, .pd-media .viz').forEach((el) => {
           gsap.fromTo(el, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
         });
       });

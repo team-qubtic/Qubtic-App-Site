@@ -10,17 +10,17 @@ export function SalesVisual({ tone = 'light', ratio }: { tone?: 'light' | 'dark'
   return (
     <Viz ratio={ratio} label="Animated sale banner with countdown and coupon popup" tone={tone}>
       <div className="sale">
-        <div className="sale__bar">
-          <div className="sale__ticker"><span>Flash sale: 20% off everything</span><span>Free shipping over $50</span><span>Flash sale: 20% off everything</span><span>Free shipping over $50</span></div>
+        <div className="sale-bar">
+          <div className="sale-ticker"><span>Flash sale: 20% off everything</span><span>Free shipping over $50</span><span>Flash sale: 20% off everything</span><span>Free shipping over $50</span></div>
         </div>
-        <div className="sale__count">
+        <div className="sale-count">
           <small>Ends in</small>
           {parts.map((x, i) => <b key={i}>{x}</b>)}
         </div>
-        <div className="sale__page">
+        <div className="sale-page">
           <i /><i /><i /><i /><i /><i />
         </div>
-        <div className="sale__coupon"><span>Use code</span><strong>SAVE20</strong><em>Copy</em></div>
+        <div className="sale-coupon"><span>Use code</span><strong>SAVE20</strong><em>Copy</em></div>
       </div>
     </Viz>
   );

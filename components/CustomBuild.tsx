@@ -12,7 +12,7 @@ export function CustomBuild() {
     <section className="section section--tight" aria-labelledby="custom-title">
       <div className="wrap">
         <div className="custom">
-          <div className="custom__copy">
+          <div className="custom-copy">
             <h2 id="custom-title">Do not see what you need? We build it on request.</h2>
             <p>
               Qubtic is the team behind every product here, so a custom build uses the same tested approach: a clear brief,
@@ -20,7 +20,7 @@ export function CustomBuild() {
             </p>
             <a className="btn btn--lime" href={CONTACT_URL}>Send a brief</a>
           </div>
-          <ul className="custom__list">
+          <ul className="custom-list">
             {items.map(({ icon: Icon, title, text }) => (
               <li key={title}>
                 <span className="icon-chip" aria-hidden="true"><Icon size={20} /></span>

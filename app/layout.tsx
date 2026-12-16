@@ -4,6 +4,7 @@ import '@/styles/globals.css';
 import '@/styles/layout.css';
 import '@/styles/home.css';
 import '@/styles/products.css';
+import '@/styles/content.css';
 import '@/styles/viz.css';
 import '@/styles/motion.css';
 import { Motion } from '@/components/Motion';
