@@ -31,6 +31,7 @@ export function SiteFooter() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <ul>
+            <li><Link href="/docs">Documentation</Link></li>
             <li><Link href="/blog">Blog</Link></li>
             <li><Link href="/roadmap">Roadmap</Link></li>
             <li><a href={MAIN_SITE}>Qubtic studio</a></li>
@@ -39,6 +40,16 @@ export function SiteFooter() {
             <li><a href={`${MAIN_SITE}/terms`}>Terms</a></li>
           </ul>
         </nav>
+      </div>
+      <div className="wrap footer-mark" aria-hidden="true">
+        <div className="footer-wordmark">
+          <span>Qubt</span>
+          <span className="footer-i">
+            <span className="footer-i-stem">i</span>
+            <span className="footer-ball" />
+          </span>
+          <span>c</span>
+        </div>
       </div>
       <div className="wrap footer-legal">© {new Date().getFullYear()} Qubtic. All rights reserved.</div>
     </footer>

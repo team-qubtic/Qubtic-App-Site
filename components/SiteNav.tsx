@@ -67,6 +67,7 @@ export function SiteNav({ tree }: { tree: NavPlatform[] }) {
               ))}
             </div>
           </div>
+          <Link href="/docs" aria-current={inSection('/docs') ? 'page' : undefined}>Docs</Link>
           <Link href="/roadmap" aria-current={inSection('/roadmap') ? 'page' : undefined}>Roadmap</Link>
           <Link href="/blog" aria-current={inSection('/blog') ? 'page' : undefined}>Blog</Link>
           <Link href="/#faq">FAQ</Link>

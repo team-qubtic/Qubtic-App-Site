@@ -2,12 +2,11 @@ import type { Metadata } from 'next';
 import { products } from '@/data/products';
 import { allItems, statusMeta, type Status } from '@/data/roadmap';
 import { RoadmapProductCard } from '@/components/RoadmapProductCard';
+import { RoadmapBoard } from '@/components/RoadmapBoard';
 import { StatusPill } from '@/components/StatusPill';
-import { ProductLogo } from '@/components/ProductLogo';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
-import { roadmapPath } from '@/data/roadmap';
 import { CONTACT_URL, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -16,8 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/roadmap' },
   openGraph: { title: 'Qubtic Roadmap', description: 'Shipped, in progress and planned work for every Qubtic product.', url: '/roadmap' },
 };
-
-const columns: Status[] = ['building', 'planned', 'exploring'];
 
 export default function RoadmapPage() {
   const items = allItems();
@@ -54,29 +51,7 @@ export default function RoadmapPage() {
 
       <section className="section section--tight" aria-labelledby="board-title">
         <div className="wrap">
-          <h2 id="board-title" className="h3-like">Coming up, across all products</h2>
-          <div className="rm-board">
-            {columns.map((s) => {
-              const col = items.filter((i) => i.status === s);
-              return (
-                <div key={s} className="rm-col">
-                  <h3 className="rm-col-head"><StatusPill status={s} /><span>{col.length}</span></h3>
-                  <ul>
-                    {col.map((i) => (
-                      <li key={i.product.id + i.title} className="rm-card">
-                        <Link href={roadmapPath(i.product)} className="rm-card-link">
-                          <span className="rm-card-prod"><ProductLogo name={i.product.name} logo={i.product.logo} size={22} />{i.product.name}</span>
-                          <strong>{i.title}</strong>
-                          <span className="rm-card-text">{i.text}</span>
-                          <span className="rm-card-when">{i.when}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          <RoadmapBoard />
         </div>
       </section>
 

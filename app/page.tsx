@@ -37,6 +37,7 @@ export default function HomePage() {
       />
       <Hero />
       <Marquee />
+      <Stats />
       <Goals />
       <Showcase />
       <WhyGrid />
@@ -44,7 +45,6 @@ export default function HomePage() {
       <Steps />
       <ProductGrid />
       <Platforms />
-      <Stats />
       <Process />
       <CustomBuild />
       <Faq />

@@ -15,7 +15,7 @@ const goals = [
 
 export function Goals() {
   return (
-    <section className="section" id="goals" aria-labelledby="goals-title">
+    <section className="section goals-sec" id="goals" aria-labelledby="goals-title">
       <div className="wrap">
         <div className="section-head">
           <span className="pill">Start with your goal</span>

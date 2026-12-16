@@ -21,9 +21,12 @@ export function Showcase() {
         trigger: root.current,
         pinReparent: false,
         start: 'top top',
-        end: `+=${list.length * 55}%`,
+        end: `+=${list.length * 100}`,
         pin: true,
-        onUpdate: (self) => setActive(Math.min(list.length - 1, Math.floor(self.progress * list.length))),
+        onUpdate: (self) => {
+          const next = Math.min(list.length - 1, Math.floor(self.progress * list.length));
+          setActive((prev) => (prev === next ? prev : next));
+        },
       });
       return () => st.kill(true);
     });
